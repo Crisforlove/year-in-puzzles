@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#041a33">
+<title>这一年，我们想了又想｜CodeRaft 2026</title>
+<meta name="description" content="CodeRaft 2026 智趣年终总结">
+<link rel="preload" href="font/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="CodeRaft 2026 智趣年终总结">
+<div id="strip">
+
+<section class="pg cover">
+  <img class="logo" src="img/logo.png" alt="CodeRaft 泛编程">
+  <h1><span>这一年，</span><span>我们想了</span><span>又想</span></h1>
+  <p class="sub">2026 智趣年终总结</p>
+  <div id="draw"></div>
+</section>
+
+<section class="pg first">
+  <figure class="print a" style="--r:-2.2deg"><img src="img/01-10_15.jpg" alt="两个人伏在桌上，用铅笔解珍珠谜题"></figure>
+  <div class="txt a">
+    <h2>1 月 10 日，<br>从两张题纸开始</h2>
+    <p>好奇象图书馆，新年第一场谜题之夜。那晚解的是珍珠和数墙。</p>
+  </div>
+</section>
+
+<section class="pg count">
+  <div class="txt a"><h2>后来，一共办了<br><b id="total">54</b> 场</h2></div>
+  <div id="cal" class="a"></div>
+  <p id="calinfo" class="info a">点一个圆点，看看那天玩了什么</p>
+</section>
+
+<section class="pg mine">
+  <div class="shot"><img src="img/03-20_21.jpg" alt="一个孩子的背影，站在大屏前解扫雷"></div>
+  <div class="txt a"><h2>有人走上台，<br>把想法讲给大家听</h2>
+  <p>3 月 20 日，帆书。屏幕上就是这道扫雷，换你来：数字是周围 8 格里的雷数。</p></div>
+  <div id="board" class="a" role="group" aria-label="扫雷"></div>
+  <p id="mineinfo" class="info a">点空格放雷，再点一次拿掉</p>
+</section>
+
+<section class="pg types">
+  <div class="txt a"><h2>一支铅笔，<br>解过 <b id="tn"></b> 种题</h2></div>
+  <div id="types"></div>
+</section>
+
+<section class="pg deck">
+  <div class="txt a"><h2>也离开过题纸</h2><p>左右滑，看看我们还玩了什么</p></div>
+  <div id="cards" class="a"></div>
+  <div class="cap a"><h3 id="ct"></h3><p id="cd"></p></div>
+</section>
+
+<section class="pg contest">
+  <div class="shot"><img src="img/09-19_20.jpg" alt="两个人抬头看着墙上的灯谜"></div>
+  <div class="txt a"><h2>9 月 19 日，<br>首届逻辑谜题大赛</h2></div>
+  <dl class="a"><div><dt>道逻辑题，一个人解</dt><dd>12</dd></div><div><dt>道问答，整队一起答</dt><dd>32</dd></div><div><dt>条灯谜，挂满图书馆</dt><dd>100</dd></div></dl>
+</section>
+
+<section class="pg partners">
+  <div class="txt a"><h2>有人把门打开，<br>有人把桌子搬来</h2><p>圆圈里的数字，是一起办过的场次</p></div>
+  <div id="isles"></div>
+</section>
+
+<section class="pg next">
+  <div class="txt a"><h2>2027，接着想</h2></div>
+  <ol>
+    <li class="a"><h3>想得更深</h3><p>大师课每月一期，每期两种题型，朝 24 种走下去。每个季度办一次考核赛，通过就能拿段位认证。</p></li>
+    <li class="a"><h3>请长辈也坐下来</h3><p>为银发朋友准备轻松的脑力游戏，先办体验场，再慢慢变成固定的聚会。</p></li>
+    <li class="a"><h3>和你一起出题</h3><p>社群挑战、主题交流、志愿者共创。喜欢哪道题，就来讲给别人听。</p></li>
+  </ol>
+</section>
+
+<section class="pg pick">
+  <div class="txt"><h2>哪几天，你也在？</h2><p id="pn">点亮你来过的场次，没来过也可以直接往下</p></div>
+  <div id="picks" data-scroll></div>
+  <button class="btn" data-next>选好了</button>
+</section>
+
+<section class="pg write">
+  <div class="txt"><h2>哪个瞬间，<br>你到现在还记得？</h2></div>
+  <form id="form">
+    <label class="sr" for="msg">印象最深的瞬间</label>
+    <textarea id="msg" maxlength="80" rows="4" placeholder="比如：卡了二十分钟，旁边的人说「你看左上角」"></textarea>
+    <div class="row"><label class="sr" for="nick">怎么称呼你</label><input id="nick" maxlength="12" placeholder="怎么称呼你" autocomplete="off"><span id="left">80</span></div>
+    <label class="ok" id="okrow"><input type="checkbox" id="ok"><span>CodeRaft 可以公开分享这段话和称呼</span></label>
+    <button class="btn" type="submit">生成我的 2026 题纸</button>
+    <p id="note" class="note"></p>
+  </form>
+</section>
+
+</div>
+<button id="nextbtn" aria-label="下一页"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
+<div id="result" hidden>
+  <img id="poster" alt="我的 2026 题纸">
+  <p id="rs"></p>
+  <div class="rb"><button id="retry" hidden>重新提交留言</button><button id="edit">修改</button><button id="again">从头再看</button></div>
+</div>
+</main>
+<script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
