@@ -23,11 +23,23 @@ var SEG=[null,
 var line=sv("svg",{id:"line"},strip),LC=["","","","","#1259af","","","","#0a1c33",""],segs=SEG.map(function(d,i){return sv("path",LC[i]?{style:"stroke:"+LC[i]}:{},line)}),lens=[];
 function scale(d,oy){var i=0;return d.replace(/-?\d+(\.\d+)?/g,function(n){return i++%2?(n/100*H+oy).toFixed(1):(n/100*W).toFixed(1)})}
 
+/* 音乐：手机浏览器要等第一次触摸才允许出声；点右上角可关 */
+var bgm=$("#bgm"),snd=$("#snd"),want=true,ac=null,vt=0;bgm.volume=.8;
+function ctx(){if(!ac){var A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state!=="running")ac.resume();return ac}
+function play(){if(!want||document.hidden)return;var p=bgm.play();if(p&&p.catch)p.catch(function(){})}
+["playing","pause"].forEach(function(n){bgm.addEventListener(n,function(){snd.setAttribute("aria-pressed",String(!bgm.paused))})});
+["touchend","click","keydown"].forEach(function(n){document.addEventListener(n,function(e){if(e.target.closest&&e.target.closest("#snd"))return;if(want){ctx();if(bgm.paused)play()}},true)});
+snd.onclick=function(){want=bgm.paused;if(want){ctx();play()}else bgm.pause()};
+document.addEventListener("visibilitychange",function(){if(document.hidden)bgm.pause();else play()});
+document.addEventListener("WeixinJSBridgeReady",play);play();
+var SC=[62,64,66,69,71,74,76,78,81,83,86,88];
+function note(i,dl){if(!want||!ac||ac.state!=="running")return;var t=ac.currentTime+(dl||0),f=440*Math.pow(2,(SC[(i%12+12)%12]-69)/12);[[1,.2,1.1],[3.93,.045,.2]].forEach(function(h){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+h[2]);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+h[2]+.02)})}
+
 /* 封面：按住圆点，把线画到十二月 */
 var draw=$("#draw"),ds=sv("svg",{},draw),ghost=sv("path",{fill:"none",stroke:"rgba(169,189,214,.45)","stroke-width":2,"stroke-dasharray":"2 9","stroke-linecap":"round"},ds),ink=sv("path",{fill:"none",stroke:"#ffd84d","stroke-width":3.2,"stroke-linecap":"round"},ds),dots=sv("g",{},ds),knob=sv("g",{id:"knob"},ds),prog=0,hold=false;
 sv("circle",{r:30,fill:"#ffd84d","class":"halo"},knob);sv("circle",{r:15,fill:"#ffd84d"},knob);sv("circle",{r:34,fill:"transparent"},knob);
 var hint=el("div",{"class":"hint",text:"按住圆点，画到 12 月"},draw),END=.93,L0=1;
-function setProg(p){prog=p;ink.style.strokeDashoffset=L0*(1-p);var q=ghost.getPointAtLength(L0*p);knob.setAttribute("transform","translate("+q.x+" "+q.y+")");
+function setProg(p){var was=Math.floor(prog/END*12),now=Math.floor(p/END*12);if(now>was&&now<=12)note(now-1);prog=p;ink.style.strokeDashoffset=L0*(1-p);var q=ghost.getPointAtLength(L0*p);knob.setAttribute("transform","translate("+q.x+" "+q.y+")");
   $$("g",dots).forEach(function(g,i){g.setAttribute("opacity",p>=END*(i+.2)/12?1:.45)});hint.style.opacity=p>.06?0:1}
 function layCover(){var d=scale(COVER,0);ghost.setAttribute("d",d);ink.setAttribute("d",d);L0=ghost.getTotalLength();ink.style.strokeDasharray=L0;dots.textContent="";
   for(var i=0;i<12;i++){var q=ghost.getPointAtLength(L0*END*(i+1)/12.6),g=sv("g",{},dots);sv("circle",{cx:q.x,cy:q.y,r:4,fill:"#fff"},g);var t=sv("text",{x:q.x,y:q.y-12,fill:"#fff","font-size":14,"text-anchor":"middle"},g);t.textContent=i+1}
@@ -69,13 +81,13 @@ function kind(e){return e.host!=="好奇象图书馆"?"#8fe3d0":/谜题/.test(e.
 var counted=false;
 function countUp(){if(counted)return;counted=true;var t0=performance.now()+350,o=$("#total");if(calm){o.textContent=E.length;return}(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/1500));o.textContent=Math.round(E.length*ease(k));if(k<1)requestAnimationFrame(f)})(t0)}
 $("#total").textContent=E.length;
-for(var m=1;m<=12;m++)(function(m){var c=el("div",{},$("#cal"));E.filter(function(e){return e.m===m}).reverse().forEach(function(e){var b=el("button",{"aria-label":e.m+"月"+e.day+"日 "+e.name},c);b.style.setProperty("--d",e.id);b.style.setProperty("--c",kind(e));b.onclick=function(){$$("#cal .sel").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");var o=$("#calinfo");o.textContent=e.m+" 月 "+e.day+" 日，"+e.host;o.appendChild(el("br"));o.appendChild(el("b",{text:e.name}));o.appendChild(document.createTextNode("　"+e.what))}});el("span",{text:m},c)})(m);
+for(var m=1;m<=12;m++)(function(m){var c=el("div",{},$("#cal"));E.filter(function(e){return e.m===m}).reverse().forEach(function(e){var b=el("button",{"aria-label":e.m+"月"+e.day+"日 "+e.name},c);b.style.setProperty("--d",e.id);b.style.setProperty("--c",kind(e));b.onclick=function(){ctx();note(e.m-1);$$("#cal .sel").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");var o=$("#calinfo");o.textContent=e.m+" 月 "+e.day+" 日，"+e.host;o.appendChild(el("br"));o.appendChild(el("b",{text:e.name}));o.appendChild(document.createTextNode("　"+e.what))}});el("span",{text:m},c)})(m);
 
 /* 扫雷：3 月 20 日帆书现场大屏上的原题，唯一解 */
 var MN={"0,0":1,"0,3":1,"1,4":1,"2,1":3,"2,2":3,"2,3":3,"3,4":2,"4,0":1,"4,1":1,"4,2":1},mines={},won=false,bd=$("#board"),cell={};
-for(var r=0;r<5;r++)for(var c=0;c<5;c++)(function(k){if(MN[k])cell[k]=el("span",{text:MN[k]},bd);else{var b=cell[k]=el("button",{"aria-pressed":"false","aria-label":"第"+(r+1)+"行第"+(c+1)+"列"},bd);el("i",{},b);b.onclick=function(){if(won)return;mines[k]=!mines[k];b.setAttribute("aria-pressed",String(!!mines[k]));check()}}})(r+","+c);
+for(var r=0;r<5;r++)for(var c=0;c<5;c++)(function(k){if(MN[k])cell[k]=el("span",{text:MN[k]},bd);else{var b=cell[k]=el("button",{"aria-pressed":"false","aria-label":"第"+(r+1)+"行第"+(c+1)+"列"},bd);el("i",{},b);b.onclick=function(){if(won)return;mines[k]=!mines[k];ctx();note(mines[k]?Object.keys(mines).length+3:1);b.setAttribute("aria-pressed",String(!!mines[k]));check()}}})(r+","+c);
 function check(){var ok=true,over=false;for(var k in MN){var p=k.split(",").map(Number),n=0;for(var i=-1;i<2;i++)for(var j=-1;j<2;j++)if(mines[(p[0]+i)+","+(p[1]+j)])n++;cell[k].className=n===MN[k]?"met":n>MN[k]?"over":"";if(n!==MN[k])ok=false;if(n>MN[k])over=true}
-  var o=$("#mineinfo");if(ok){won=true;bd.classList.add("win");burst();o.innerHTML="<b>全对。你也可以上台讲了。</b>"}else o.textContent=over?"红色的数字，周围雷太多了":"数字变灰，说明它周围的雷数对了"}
+  var o=$("#mineinfo");if(ok){won=true;[4,5,7,8,10].forEach(function(n,i){note(n,.1+i*.09)});bd.classList.add("win");burst();o.innerHTML="<b>全对。你也可以上台讲了。</b>"}else o.textContent=over?"红色的数字，周围雷太多了":"数字变灰，说明它周围的雷数对了"}
 
 
 function burst(){if(calm)return;var b=bd.getBoundingClientRect(),o=stage.getBoundingClientRect(),cs=["#ffd84d","#ff8a6b","#8fe3d0","#fff","#4b9bff"];for(var i=0;i<56;i++)(function(i){var e=el("i",{"class":"conf"},stage),a=Math.random()*6.3,d=70+Math.random()*190;e.style.cssText="left:"+(b.left-o.left+b.width/2)+"px;top:"+(b.top-o.top+b.height/2)+"px;background:"+cs[i%5]+";width:"+(6+i%4*2)+"px;height:"+(i%3?7:12)+"px";
@@ -133,7 +145,7 @@ P.forEach(function(p,i){var n=E.filter(function(e){return e.host===p[0]}).length
 
 /* 选场次 */
 var picked={};
-for(m=1;m<=12;m++){var list=E.filter(function(e){return e.m===m});if(!list.length)continue;el("h3",{text:m+" 月"},$("#picks"));list.forEach(function(e){var b=el("button",{"aria-pressed":"false"},$("#picks"));el("i",{},b);el("em",{text:e.day},b);el("span",{text:e.name},b);b.onclick=function(){picked[e.id]=!picked[e.id];b.setAttribute("aria-pressed",String(!!picked[e.id]));var n=mine().length;$("#pn").textContent=n?"你来过 "+n+" 场":"点亮你来过的场次，没来过也可以直接往下"}})}
+for(m=1;m<=12;m++){var list=E.filter(function(e){return e.m===m});if(!list.length)continue;el("h3",{text:m+" 月"},$("#picks"));list.forEach(function(e){var b=el("button",{"aria-pressed":"false"},$("#picks"));el("i",{},b);el("em",{text:e.day},b);el("span",{text:e.name},b);b.onclick=function(){picked[e.id]=!picked[e.id];if(picked[e.id]){ctx();note(mine().length+1)}b.setAttribute("aria-pressed",String(!!picked[e.id]));var n=mine().length;$("#pn").textContent=n?"你来过 "+n+" 场":"点亮你来过的场次，没来过也可以直接往下"}})}
 function mine(){return E.filter(function(e){return picked[e.id]})}
 
 /* 写一句 + 海报 */

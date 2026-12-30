@@ -125,6 +125,12 @@ textarea,input:not([type]){width:100%;border:0;border-radius:4px;background:var(
 .rb{display:flex;gap:22px}.rb button{min-height:44px;color:var(--pencil);font-size:15px}
 .rb [hidden]{display:none}
 
+#snd{position:absolute;z-index:12;right:14px;top:calc(env(safe-area-inset-top) + 10px);width:44px;height:44px;display:grid;place-items:center;color:#fff}
+#snd:before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(4,20,40,.5)}
+#snd svg{position:relative}
+#snd[aria-pressed=true] svg{animation:beat 1.36s ease-in-out infinite}
+#snd[aria-pressed=true] .off{display:none}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.16)}}
 /* —— 每屏自己的颜色 —— */
 .pg:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,currentColor 1px,transparent 1.4px) 0 0/calc(100%/12) calc(var(--H)/24);opacity:.13;pointer-events:none}
 .wall{position:absolute!important;inset:0 0 38% 0;z-index:0!important;background:url(img/library.jpg) 46% 0/auto 118%;filter:saturate(1.25) brightness(1.08);-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);animation:drift 26s ease-in-out infinite alternate}
@@ -176,7 +182,7 @@ textarea,input:not([type]){width:100%;border:0;border-radius:4px;background:var(
 .next{background:radial-gradient(100% 50% at 100% 0,#fff0a8,transparent),#ffd23f;color:#0a1c33}
 .next h3{color:#0b4a97}.next p{color:#23344b}
 .next ol{margin:auto 0 0;padding-bottom:calc(var(--H)*.03)}
-.yr{position:absolute!important;right:14px;top:calc(var(--H)*.05);z-index:0!important;font:400 min(35vw,170px,calc((var(--H) - 440px)*.42))/.86 var(--head);color:#fff;opacity:.62;text-align:right}
+.yr{position:absolute!important;right:14px;top:calc(var(--H)*.05 + 22px);z-index:0!important;font:400 min(35vw,170px,calc((var(--H) - 440px)*.42))/.86 var(--head);color:#fff;opacity:.62;text-align:right}
 .pick,.write{background:radial-gradient(100% 45% at 100% 0,#1259af,transparent),linear-gradient(#0a3263,var(--ink))}
 #result{background:radial-gradient(90% 50% at 50% 40%,#1259af,var(--deep))}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
