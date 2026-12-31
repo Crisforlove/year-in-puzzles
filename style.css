@@ -93,14 +93,20 @@ h1 span{display:block}
 .relief .txt{margin-top:auto;margin-bottom:calc(var(--H)*.03)}
 /* 扫雷 */
 #clock{margin-bottom:8px;height:calc(var(--H)*.15);display:grid;place-items:center;font-size:calc(var(--H)*.13);line-height:1}
-#board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,calc(var(--H)*.42),calc((var(--H) - 300px)*.86));margin:auto}
+#board{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:5px;width:min(100%,calc(var(--H)*.42),calc((var(--H) - 300px)*.86));margin:auto}
 #board>*{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font:400 clamp(20px,6vw,28px)/1 var(--head)}
 #board span{background:var(--paper);color:#23499b}
 #board span.over{color:#d0402a}#board span.met{color:#9aa3b8}
 #board button{background:rgba(92,124,214,.5);box-shadow:inset 0 0 0 1.5px rgba(170,195,255,.45);transition:background .2s}
 #board button:active{transform:scale(.94)}
 #board button i{width:44%;aspect-ratio:1;border-radius:50%;background:var(--pencil);box-shadow:0 0 16px var(--pencil);scale:0;transition:scale .22s cubic-bezier(.3,1.7,.5,1)}
-#board button[aria-pressed=true] i{scale:1}
+#board button{position:relative;touch-action:manipulation}
+#board button[data-s="1"] i{scale:1}
+#board button:before,#board button:after{content:"";position:absolute;left:50%;top:50%;width:42%;height:3.5px;margin:-1.75px 0 0 -21%;border-radius:2px;background:#b9c8f5;rotate:45deg;scale:0 1;transition:scale .16s}
+#board button:after{rotate:-45deg;transition-delay:.07s}
+#board button[data-s="2"]{background:rgba(92,124,214,.2)}
+#board button[data-s="2"]:before,#board button[data-s="2"]:after{scale:1 1}
+.mine .info button{min-height:44px;margin:-9px 0 -9px 12px;padding:0 6px;color:var(--pencil);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .mine .info{text-align:center;min-height:26px;margin-top:10px}
 /* 题型 */
 #glyph{flex:1;min-height:100px;max-height:330px;margin:14px 0 12px}
