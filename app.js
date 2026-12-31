@@ -121,7 +121,7 @@ function finish(){stat.drawn=true;var s=prog,t0=performance.now();(function f(t)
 /* ===== 翻页 ===== */
 function ease(t){return 1-Math.pow(1-t,3)}
 function paint(){strip.style.transform="translate3d(0,"+(-pos*H)+"px,0)"}
-function enter(i){pages.forEach(function(p,j){p.classList.toggle("on",j===i);p.inert=j!==i});var nb=$("#nextbtn");nb.hidden=i===0||i>=P_.pick;nb.style.color=i>=P_.jan?"#14264d":"#fff";scene();cycle();history.replaceState(null,"","#"+i)}
+function enter(i){pages.forEach(function(p,j){p.classList.toggle("on",j===i);p.inert=j!==i});var nb=$("#nextbtn");nb.hidden=i===0||i>=P_.pick;nb.style.color=i>=P_.jan?"#14264d":"#fff";scene();if(L&&ready)flat(typeI);cycle();history.replaceState(null,"","#"+i)}
 function go(i,quick){i=Math.max(0,Math.min(N-1,i));if(i>0&&prog<1)setProg(1);cancelAnimationFrame(raf);if(i!==cur&&document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(i===P_.write&&cur!==i)askWrite();
   var from=pos,t0=performance.now(),dur=quick||calm?1:Math.max(320,680*Math.min(1,Math.abs(i-from)+.25)),ch=i!==cur;cur=i;if(ch)enter(i);
@@ -150,9 +150,9 @@ KINDS.forEach(function(k){var n=E.filter(function(e){return e.kind===k[0]}).leng
 $("#total").textContent=E.length;
 for(var m=1;m<=12;m++)(function(m){var c=el("div",{},$("#cal"));E.filter(function(e){return e.m===m}).reverse().forEach(function(e){var b=el("button",{"aria-label":e.m+"月"+e.day+"日 "+e.name},c);b.style.setProperty("--d",e.id);b.style.setProperty("--c",kind(e));b.onclick=function(){ctx();note(e.m-1);$$("#cal .sel").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");var o=$("#calinfo");o.textContent=e.m+" 月 "+e.day+" 日，"+e.host;el("br",{},o);el("b",{text:e.name},o);o.appendChild(document.createTextNode("　"+e.what))}});el("span",{text:m},c)})(m);
 
-/* 换图：新的一张从上面落下来，旧的退场。带 * 的没有现场照片，画当天的题 */
-function pic(box_,f,alt){var old=$$(".print",box_),d=el("figure",{"class":"print"},box_);d.style.setProperty("--r",(R(-2.4,2.4)).toFixed(1)+"deg");if(f[0]==="*"){var c=el("canvas",{role:"img","aria-label":"当天解的"+f.slice(1)},d),x=c.getContext("2d");c.width=900;c.height=600;x.fillStyle="#fbf7ec";x.fillRect(0,0,900,600);var k=document.createElement("canvas");k.width=560;k.height=560;glyph(f.slice(1))(k.getContext("2d"),560,560);x.drawImage(k,170,20)}else el("img",{src:"img/"+f+".jpg",alt:alt},d);
-  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("in")})});old.forEach(function(o){o.classList.add("out");setTimeout(function(){o.remove()},500)})}
+/* 换图：新的一张从上面落下来，旧的退场。made = 没有现场照片，用 tools/still 渲染的静物 */
+function pic(box_,f,alt,made){var old=$$(".print",box_),d=el("figure",{"class":"print"},box_);d.style.setProperty("--r",(R(-2.4,2.4)).toFixed(1)+"deg");if(made)el("figcaption",{text:"按当天题型做的静物"},d);el("img",{src:"img/"+f+".jpg",alt:alt},d);
+  [1,2].forEach(function(n){var q=(firstI+n)%FIRSTS.length;if(FIRSTS[q])new Image().src="img/"+FIRSTS[q][3]+".jpg"});requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("in")})});old.forEach(function(o){o.classList.add("out");setTimeout(function(){o.remove()},500)})}
 
 /* ===== 一步一步，办成大赛 ===== */
 var stepI=0,sTouched=false,stT=0;
@@ -162,7 +162,7 @@ function step(i){stepI=i;var s=STEPS[i];$("#st").textContent=s[1];$("#sd").textC
 /* ===== 第一次 ===== */
 $("#fn").textContent=FIRSTS.length;FIRSTS.forEach(function(){el("i",{},$("#fdots"))});
 function first(d){firstI=(firstI+d+FIRSTS.length)%FIRSTS.length;showFirst();if(d){ctx();note(firstI);}}
-function showFirst(){var f=FIRSTS[firstI];$("#fdate").textContent=f[0].replace("."," 月 ")+" 日";pic($("#fpic"),f[3],f[1]);$("#ft").textContent=f[1];$("#fd").textContent=f[2];$$("#fdots i").forEach(function(x,i){x.classList.toggle("on",i<=firstI)})}
+function showFirst(){var f=FIRSTS[firstI];$("#fdate").textContent=f[0].replace("."," 月 ")+" 日";pic($("#fpic"),f[3],f[4]||f[1],!!f[4]);$("#ft").textContent=f[1];$("#fd").textContent=f[2];$$("#fdots i").forEach(function(x,i){x.classList.toggle("on",i<=firstI)})}
 $("#fp").onclick=function(){first(-1)};$("#fx").onclick=function(){first(1)};showFirst();if(L)$("#pcount").textContent=(L.N/10000).toFixed(1).replace(".0","");else $(".relief p").textContent="3 月 20 日，帆书。大屏上的扫雷，一步一步讲清楚。";
 
 /* ===== 扫雷：3 月 20 日帆书现场大屏上的原题，唯一解 ===== */
@@ -174,9 +174,9 @@ function check(){var ok=true,over=false;for(var k in MN){var p=k.split(",").map(
 /* ===== 题型：点一个，光点就拼出它 ===== */
 var cyc=0,touched=false;$("#tn").textContent=TYPES.length;
 TYPES.forEach(function(t,i){el("button",{text:t[0],"aria-pressed":"false"},$("#types")).onclick=function(){touched=true;clearInterval(cyc);ctx();note(i%12);type(i)}});el("span",{text:"明年继续…"},$("#types"));
-function type(i){typeI=i;$("#yt").textContent=TYPES[i][0];$("#yd").textContent=TYPES[i][1];$$("#types button").forEach(function(b,j){b.setAttribute("aria-pressed",String(j===i))});if(!L)flat(i);if(cur===P_.types)scene()}
+function type(i){typeI=i;$("#yt").textContent=TYPES[i][0];$("#yd").textContent=TYPES[i][1];$$("#types button").forEach(function(b,j){b.setAttribute("aria-pressed",String(j===i))});flat(i);if(cur===P_.types)scene()}
 // 不支持 WebGL 的手机：题型和六边形改用普通画布和线条
-function flat(i){var g=$("#glyph"),w=g.clientWidth,h=g.clientHeight,c=$("canvas",g)||el("canvas",{},g);if(!w)return;w=h=Math.min(w,h);c.width=c.height=w*2;var x=c.getContext("2d");x.scale(2,2);glyph(TYPES[i][0])(x,w,h)}type(0);
+function flat(i){var g=$("#glyph"),w=g.clientWidth,h=g.clientHeight,c=$("canvas",g)||el("canvas",{},g);if(!w)return;w=h=Math.min(w,h);c.width=c.height=w*2;var x=c.getContext("2d");x.scale(2,2);glyph(TYPES[i][0])(x,w,h);if(L){c.classList.remove("dry");void c.offsetWidth;if(cur===P_.types)c.classList.add("dry")}}type(0);
 function cycle(){clearInterval(cyc);clearInterval(stT);if(cur===P_.contest&&!sTouched&&!calm){if(stepI)step(0);stT=setInterval(function(){if(stepI<STEPS.length-1)step(stepI+1);else clearInterval(stT)},3000)}if(cur===P_.types&&!touched&&!calm)cyc=setInterval(function(){type((typeI+1)%TYPES.length)},3200)}
 
 /* ===== 六边形 ===== */
@@ -200,7 +200,7 @@ cards.addEventListener("pointerup",function(e){if(!cd)return;var s=cd;cd=null;va
 cards.addEventListener("pointercancel",function(){cd=null;stack(0,true);go(cur)});
 
 /* 伙伴：数桥 */
-var P=[["好奇象图书馆",50,48,["curious-elephant.png"],"","#fff100"],["帆书",50,8,["fanshu.png"],"","#f3eee6"],["新公园",85,8,["new-park.webp"]],["桃源村",15,8],["海底捞",15,48,["haidilao.webp"]],["USANA",85,48,["usana.webp"],"更年期咖啡馆社区","#0a4a9e"],["宇宙客厅",85,86,["universe-living-room.webp"]],["福州鼓山新区教育集团",50,86,["gushan-education-1.webp","gushan-education-2.webp"],"福州鼓山新区\n教育集团"],["小彼恩",15,86]],BR=[[0,1],[1,2],[1,3],[0,4],[0,5],[5,6],[0,7],[4,8]];
+var P=[["好奇象图书馆",50,48,["curious-elephant.png"],"","#fff100"],["帆书",50,8,["fanshu.png"],"","#f3eee6"],["新公园",85,8,["new-park.webp"]],["桃源村",15,8],["海底捞",15,48,["haidilao.webp"]],["USANA",85,48,["usana.webp"],"更年期咖啡馆社区","#0a4a9e"],["宇宙客厅",85,86,["universe-living-room.webp"]],["福州鼓山新区教育集团",50,86,["gushan-education-1.webp","gushan-education-2.webp"],"福州鼓山新区\n教育集团"],["小彼恩",15,86,["littlebean.png"],"","#b01e1d"]],BR=[[0,1],[1,2],[1,3],[0,4],[0,5],[5,6],[0,7],[4,8]];
 var is=$("#isles"),isv=sv("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none"},is);
 BR.forEach(function(b,i){var p=P[b[0]],q=P[b[1]];sv("line",{x1:p[1],y1:p[2],x2:q[1],y2:q[2],pathLength:1,style:"--d:"+i+";stroke-width:.7"},isv)});
 P.forEach(function(p,i){var n=E.filter(function(e){return e.host===p[0]||e.co===p[0]}).length;if(!n)return;var d=el("div",{"class":"isle"+(i?"":" hub"),style:"left:"+p[1]+"%;top:"+p[2]+"%;--d:"+i,role:"img","aria-label":p[0]+"，"+n+" 场"},is),t=el("div",{"class":"tile"},d);if(p[5])t.style.background=p[5];if(p[3])p[3].forEach(function(f){el("img",{src:"logo/"+f,alt:""},t)});else el("strong",{text:p[0]},t);el("b",{text:n},t);if(p[4])el("span",{text:p[4]},d)});

@@ -74,8 +74,9 @@ h1 span{display:block}
 #fpic,#spic{position:relative;flex:1;min-height:0;max-height:400px;margin:18px 0 14px}
 #spic{flex:1.3;margin:10px 0 20px}
 #fpic .print,#spic .print{position:absolute;inset:0;margin:auto;width:max-content;max-width:100%;height:max-content;max-height:100%;padding:8px 8px 22px;opacity:0;transform:translateY(-34px) rotate(4deg) scale(1.04);transition:opacity .35s,transform .6s cubic-bezier(.2,.9,.25,1)}
-#fpic .print>*,#spic .print>*{display:block;width:min(100%,calc(var(--H)*.46));aspect-ratio:3/2;height:auto;object-fit:cover;object-position:50% 50%}
-#spic .print>*{width:min(calc(100vw - 72px),calc(var(--H)*.36),400px)}
+.print figcaption{position:absolute;right:10px;bottom:3px;font-size:11px;line-height:16px;color:#6f6a5c}
+#fpic img,#spic img{display:block;width:min(100%,calc(var(--H)*.46));aspect-ratio:3/2;height:auto;object-fit:cover;object-position:50% 50%}
+#spic img{width:min(calc(100vw - 72px),calc(var(--H)*.36),400px)}
 .print.in.in{opacity:1!important;transform:none!important}.print.out.out{opacity:0!important;transform:translateY(20px) scale(.96)!important}
 #fdate{display:block;font:400 34px/1.2 var(--head);color:var(--pencil);margin-bottom:2px}
 .firsts .txt,.firsts .cap{text-align:left}
@@ -109,8 +110,9 @@ h1 span{display:block}
 #types button,#types span{min-height:clamp(28px,4.6vh,40px);font-size:14px;border-radius:20px;color:var(--soft);text-align:center;display:grid;place-items:center;white-space:nowrap}
 #types button[aria-pressed=true]{background:var(--pencil);color:#14264d;font-weight:600}
 /* 六边形 */
+.gl #glyph canvas{width:auto;aspect-ratio:1;left:50%;translate:-50%;opacity:0}.gl #glyph canvas.dry{opacity:1;transition:opacity .7s .75s}
 body:not(.gl) #glyph canvas{background:#f8f2e3;width:auto;aspect-ratio:1;left:50%;translate:-50%}
-#glyph canvas,#hexbox svg{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+#glyph canvas,#hexbox svg{pointer-events:none;position:absolute;top:0;height:100%}#hexbox svg{left:0;width:100%}
 #hexbox{flex:1;min-height:0;margin:6px 0}
 #hexbox button{position:absolute;width:76px;height:48px;margin:-24px 0 0 -38px;font:400 19px/1 var(--head);color:#dfe6ff;text-shadow:0 0 10px #0b1536,0 0 10px #0b1536}
 #hexbox button[aria-pressed=true]{color:var(--pencil)}
@@ -180,3 +182,4 @@ textarea,input:not([type]){width:100%;border:0;border-radius:10px;background:rgb
 #rs{font-size:15px;text-align:center}
 .rb{display:flex;gap:22px}.rb button{min-height:44px;color:var(--pencil);font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+@media(max-height:680px){.contest .txt p{display:none}#spic img{width:min(calc(100vw - 72px),calc(var(--H)*.33))}}
