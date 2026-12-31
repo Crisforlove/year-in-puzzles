@@ -41,12 +41,12 @@
   <div class="txt a"><h2>也有 <b id="fn"></b> 个第一次</h2></div>
   <div id="fpic" class="a"></div>
   <div class="cap a" aria-live="polite"><b id="fdate"></b><h3 id="ft"></h3><p id="fd"></p></div>
-  <div class="steps a"><button id="fp" aria-label="上一个">‹</button><div id="fdots"></div><button id="fx" aria-label="下一个">›</button></div>
+  <div id="fdots" class="a"></div>
 </section>
 
 <section class="pg relief">
   <div class="box glt" id="photo"><img src="img/03-20_21.jpg" alt="一个孩子的背影，站在大屏前解扫雷"></div>
-  <div class="txt a"><h2>有人走上台，<br>把想法讲给大家听</h2><p>3 月 20 日，帆书。这张照片由 <span id="pcount"></span> 万个光点拼成，用手指划过去试试。</p></div>
+  <div class="txt a"><h2>有人走上台，<br>把想法讲给大家听</h2><p>3 月 20 日，帆书。这张照片由 <span id="pcount"></span> 万个光点拼成。用手指来回擦，里面藏着一个字。</p></div>
 </section>
 
 <section class="pg mine">
@@ -83,19 +83,26 @@
 </section>
 
 <section class="pg partners">
-  <div class="txt a"><h2>有人把门打开，<br>有人把桌子搬来</h2><p>角上的数字，是一起办过的场次</p></div>
+  <div class="txt a"><h2>有人把门打开，<br>有人把桌子搬来</h2><p>角上的数字，是一起办过的场次。按住海面，等它停下来</p></div>
   <div id="isles"></div>
 </section>
 
 <section class="pg next">
   <div class="box glt" id="year">2027</div>
   <div class="txt a"><h2>天快亮了，接着想</h2></div>
-  <ol>
-    <li class="a"><h3>活动更有节奏</h3><p>点亮六边形和亲子共学固定频次，深度思考继续往下做。</p></li>
-    <li class="a"><h3>每周一题</h3><p>把各种各样的谜题，变成生活里的小习惯。</p></li>
-    <li class="a"><h3>走近更多人</h3><p>探索银发健脑活动，也为企业做团建和培训。</p></li>
-    <li class="a"><h3>社区继续长大</h3><p>招纳贤士，也等新的伙伴一起来。</p></li>
-  </ol>
+  <div id="plans" class="a">
+    <button aria-pressed="false"><strong>活动更有节奏</strong><span>点亮六边形和亲子共学固定频次，深度思考继续往下做。</span></button>
+    <button aria-pressed="false"><strong>每周一题</strong><span>把各种各样的谜题，变成生活里的小习惯。</span></button>
+    <button aria-pressed="false"><strong>走近更多人</strong><span>探索银发健脑活动，也为企业做团建和培训。</span></button>
+    <button aria-pressed="false"><strong>社区继续长大</strong><span>招纳贤士，也等新的伙伴一起来。</span></button>
+  </div>
+</section>
+
+<section class="pg secret">
+  <div class="txt a"><h2 id="sh">这份回顾里，藏了四个字</h2></div>
+  <div id="secbox" class="box"><div id="slots" class="glt"></div><div id="secword" class="glt" aria-live="polite"></div></div>
+  <p id="sp" class="info a" aria-live="polite"></p>
+  <button id="sgo" class="btn" hidden>回去找</button>
 </section>
 
 <section class="pg jan day">
@@ -136,11 +143,13 @@
 </div>
 <button id="snd" aria-label="音乐" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<svg id="rail" width="20" aria-hidden="true"></svg>
+<div id="got" role="status"><b></b><span></span></div>
 <button id="nextbtn" aria-label="下一页"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
 <div id="result" hidden>
   <img id="poster" alt="我的 2026 成长思绪">
   <p id="rs"></p>
-  <div class="rb"><button id="retry" hidden>重新提交留言</button><button id="edit">修改</button><button id="again">从头再看</button></div>
+  <div class="rb"><button id="retry" hidden>重新提交留言</button><button id="edit">修改</button><button id="fol">关注公众号</button><button id="again">从头再看</button></div>
 </div>
 </main>
 <script src="config.js"></script><script src="data.js"></script><script src="gl.js"></script><script src="app.js"></script>
