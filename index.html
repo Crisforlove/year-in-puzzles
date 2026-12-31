@@ -33,14 +33,14 @@
   <div class="txt a"><h2>后来，一共办了</h2></div>
   <div class="box glt" id="total">54</div>
   <div id="cal" class="a"></div>
-  <p class="key a"><i style="--c:#ffd84d"></i>谜题 <i style="--c:#ff8a6b"></i>主题与共学 <i style="--c:#8fe3d0"></i>去伙伴那里</p>
+  <p id="key" class="key a"></p>
   <p id="calinfo" class="info a">每个圆点是一场，点一下看看那天玩了什么</p>
 </section>
 
 <section class="pg firsts" data-side>
   <div class="txt a"><h2>也有 <b id="fn"></b> 个第一次</h2></div>
-  <div class="box glt" id="fdate"></div>
-  <div class="cap a" aria-live="polite"><h3 id="ft"></h3><p id="fd"></p></div>
+  <div id="fpic" class="a"></div>
+  <div class="cap a" aria-live="polite"><b id="fdate"></b><h3 id="ft"></h3><p id="fd"></p></div>
   <div class="steps a"><button id="fp" aria-label="上一个">‹</button><div id="fdots"></div><button id="fx" aria-label="下一个">›</button></div>
 </section>
 
@@ -76,13 +76,14 @@
 </section>
 
 <section class="pg contest">
-  <figure class="print a" style="--r:1.6deg"><img src="img/09-19_20.jpg" alt="两个人抬头看着墙上的灯谜"></figure>
-  <div class="txt a"><h2>9 月 19 日，<br>首届逻辑谜题大赛</h2></div>
-  <dl class="a"><div><dt>道逻辑题，一个人解</dt><dd>12</dd></div><div><dt>道问答，整队一起答</dt><dd>32</dd></div><div><dt>条灯谜，挂满图书馆</dt><dd>100</dd></div></dl>
+  <div class="txt a"><h2>一步一步，<br>办成了大赛</h2></div>
+  <div id="spic" class="a"></div>
+  <div id="stairs" class="box a"></div>
+  <div class="cap a" aria-live="polite"><h3 id="st"></h3><p id="sd"></p></div>
 </section>
 
 <section class="pg partners">
-  <div class="txt a"><h2>有人把门打开，<br>有人把桌子搬来</h2><p>圆圈里的数字，是一起办过的场次</p></div>
+  <div class="txt a"><h2>有人把门打开，<br>有人把桌子搬来</h2><p>角上的数字，是一起办过的场次</p></div>
   <div id="isles"></div>
 </section>
 
@@ -90,10 +91,10 @@
   <div class="box glt" id="year">2027</div>
   <div class="txt a"><h2>天快亮了，接着想</h2></div>
   <ol>
-    <li class="a"><h3>想得更深</h3><p>大师课每月一期，朝 24 种题型走下去。每个季度一次考核赛，通过就能拿段位认证。</p></li>
-    <li class="a"><h3>请长辈也坐下来</h3><p>为银发朋友准备轻松的脑力游戏，先办体验场，再慢慢变成固定的聚会。</p></li>
-    <li class="a"><h3>和你一起出题</h3><p>社群挑战、主题交流、志愿者共创。喜欢哪道题，就来讲给别人听。</p></li>
-    <li class="a"><h3>题库也在长</h3><p>先做条件推理、文字联想和策略博弈，给每类题配上方法和难度。</p></li>
+    <li class="a"><h3>活动更有节奏</h3><p>点亮六边形和亲子共学固定频次，深度思考继续往下做。</p></li>
+    <li class="a"><h3>每周一题</h3><p>把各种各样的谜题，变成生活里的小习惯。</p></li>
+    <li class="a"><h3>走近更多人</h3><p>探索银发健脑活动，也为企业做团建和培训。</p></li>
+    <li class="a"><h3>社区继续长大</h3><p>招纳贤士，也等新的伙伴一起来。</p></li>
   </ol>
 </section>
 
@@ -127,7 +128,7 @@
     <textarea id="msg" maxlength="80" rows="4" placeholder="比如：卡了二十分钟，旁边的人说「你看左上角」"></textarea>
     <div class="row"><label class="sr" for="nick">怎么称呼你</label><input id="nick" maxlength="12" placeholder="怎么称呼你" autocomplete="off"><span id="left">80</span></div>
     <label class="ok" id="okrow"><input type="checkbox" id="ok"><span>CodeRaft 可以公开分享这段话和称呼</span></label>
-    <button class="btn" type="submit">生成我的 2026 题纸</button>
+    <button class="btn" type="submit">生成我的年度海报</button>
     <p id="note" class="note"></p>
   </form>
 </section>
