@@ -7,7 +7,7 @@ var P_={};pages.forEach(function(p,i){P_[p.classList[1]]=i});
 var stat={t0:Date.now(),mine:0,hex:{},cards:{0:1},stroke:[],way:"",want:"",got:{}};
 /* 读者的进度只存在自己的手机里：刷新、误触返回都能接着看 */
 var KEY="coderaft-2026",old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(old&&old.stat){for(var ok_ in old.stat)stat[ok_]=old.stat[ok_];stat.t0=Date.now()-(old.ms||0)}
+if(old&&old.stat){for(var ok_ in old.stat)stat[ok_]=old.stat[ok_];stat.t0=Date.now()-(old.ms||0);if(stat.said)stat.said="思考不停"}
 function el(t,a,p){var e=document.createElement(t);for(var k in a)k==="text"?e.textContent=a[k]:e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function sv(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function R(a,b){return a+Math.random()*(b-a)}
@@ -288,10 +288,10 @@ var hT=0,hp=null,sea=$(".partners");function lift(){clearTimeout(hT);hp=null;if(
 sea.addEventListener("pointerdown",function(e){hp=[e.clientX,e.clientY];clearTimeout(hT);hT=setTimeout(function(){if(!hp||cur!==P_.partners)return;ctx();note(0);peek=true;sea.classList.add("still");scene();hT=setTimeout(function(){if(peek)found(3)},1200)},650)});
 sea.addEventListener("pointermove",function(e){if(hp&&Math.hypot(e.clientX-hp[0],e.clientY-hp[1])>14)lift()});["pointerup","pointercancel","pointerleave"].forEach(function(n){sea.addEventListener(n,lift)});
 stage.addEventListener("contextmenu",function(e){if(!e.target.closest("#result,textarea,input"))e.preventDefault()});
-MIX.forEach(function(k,i){var b=el("button",{},$("#slots"));b.onclick=function(){ctx();if(stat.said)return;if(!stat.got[k]){clue(k);return}if(cnt()<4||pickd.indexOf(k)>-1)return;pickd.push(k);note(pickd.length*2+1);secret();if(pickd.length===4){var t=pickd.map(function(x){return WORDS[x]}).join("");if(t==="思考不停"||t==="不停思考"){setTimeout(function(){stat.said=t;save();secret();[0,2,4,7,9,11].forEach(function(x,j){note(x,j*.09)});if(L)L.burst();setTimeout(function(){if(cur===P_.secret)scene()},380)},350)}else setTimeout(function(){pickd=[];secret();$("#sp").textContent="差一点，换个顺序再连";if(cur===P_.secret)scene()},600)}if(!stat.said)scene()}});
+MIX.forEach(function(k,i){var b=el("button",{},$("#slots"));b.onclick=function(){ctx();if(stat.said)return;if(!stat.got[k]){clue(k);return}if(cnt()<4||pickd.indexOf(k)>-1)return;pickd.push(k);note(pickd.length*2+1);secret();if(pickd.length===4){var t=pickd.map(function(x){return WORDS[x]}).join("");if(t==="思考不停"||t==="不停思考"){setTimeout(function(){stat.said="思考不停";save();secret();[0,2,4,7,9,11].forEach(function(x,j){note(x,j*.09)});if(L)L.burst();setTimeout(function(){if(cur===P_.secret)scene()},380)},350)}else setTimeout(function(){pickd=[];secret();$("#sp").textContent="差一点，换个顺序再连";if(cur===P_.secret)scene()},600)}if(!stat.said)scene()}});
 function clue(k){$("#sp").textContent="这个字藏在「"+CLUE[k][1]+"」那一页："+CLUE[k][2];var b=$("#sgo");b.hidden=false;b.textContent="回去找";b.onclick=function(){ctx();back_=true;go(P_[CLUE[k][0]])}}
 function secret(){var n=cnt(),b=$("#sgo");$("#secword").textContent=stat.said||"";$(".secret").classList.toggle("done",!!stat.said);$$("#slots button").forEach(function(e,i){var k=MIX[i],o=pickd.indexOf(k);e.textContent=stat.got[k]?WORDS[k]:"?";e.setAttribute("aria-label",stat.got[k]?WORDS[k]:"还没找到的字");e.setAttribute("data-o",o>-1?o+1:"")});b.hidden=true;
-  if(stat.said){$("#sh").textContent="你把它解开了";$("#sp").textContent=stat.said==="思考不停"?"这也是我们想对 2027 说的话。你的海报已经换成隐藏款":"反过来也对：不停思考，思考不停。你的海报已经换成隐藏款";return}
+  if(stat.said){$("#sh").textContent="你把它解开了";$("#sp").textContent="这也是我们想对 2027 说的话。你的海报已经换成隐藏款";return}
   if(n===4){$("#sh").textContent="四个字，齐了";$("#sp").textContent="按顺序点，把它们连成一句话"}else{clue([0,1,2,3].filter(function(k){return!stat.got[k]})[0]);$("#sh").textContent=n?"找到 "+n+" 个，还差 "+(4-n)+" 个":"这份回顾里，藏了四个字"}}
 
 /* ===== 进度：读者在封面画的那条线，竖起来贴在屏幕边上 ===== */
